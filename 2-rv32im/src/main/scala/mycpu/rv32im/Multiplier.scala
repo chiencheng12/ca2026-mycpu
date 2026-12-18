@@ -38,8 +38,14 @@ class Multiplier extends RawModule {
   // of this class; `result` is the half the instruction returns (Unprivileged spec, "M"
   // extension, multiplication operations; bootcamp 2.4 and 2.7 for widths and signed
   // arithmetic; handout §T2.2).
-  val product = ?
+  // mulh: a, b signed; mulhsu: a signed, b unsigned; mulhu: both unsigned (mul: low half, the same either way)
+  val aSigned = io.op === MulOp.Mulh || io.op === MulOp.Mulhsu
+  val bSigned = io.op === MulOp.Mulh
+  // one more bit on top: the sign bit for a signed operand, 0 for an unsigned one
+  val a33     = Cat(aSigned && io.a(31), io.a).asSInt
+  val b33     = Cat(bSigned && io.b(31), io.b).asSInt
+  val product = (a33 * b33).asUInt(63, 0) // 33 x 33 gives 66 bits; the low 64 are the product
   // [CA26: Exercise 2.2] One signed multiplier for four instructions
   // Contract: the half of `product` that `op` returns.
-  io.result := ?
+  io.result := Mux(io.op === MulOp.Mul, product(31, 0), product(63, 32))
 }
