@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "N26152411",
+ "email": "cheng03082@gmail.com",
+ "head": "43dd49b1968721c90bedb43b93aa1febb02c5b23",
+ "base": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "8b453abf9226ecd1c0d26d409ffa15270bdd4a2d26774e0dd4130f8e8776326a",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+   "line": 59,
+   "exercise": "1.1",
+   "quote": "  when(io.commit) {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decides whether the PC go foward to next_pc or stay the smae in the next cycle.\nIf the instruction is not done yet(for example waiting for uart or halt), commit is 0, so PC waits.\npc is a register, so the value decided in this cycle is used in next cycle.\nA signal that reads io.imem.req.bits.addr, which is sending the memory address, to decide which instruction."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 98,
+   "exercise": "1.6",
+   "quote": "  io.access_data    := Mux(io.store, io.store_data, read_bytes) &",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "If picks the data rs_2 send away for a store and the data read from the memory for a load, then the mask keeps only 1 or 2 or 4.\nIf we used rdata and not reads_byte, it would go wrong, because the byte we want will not always e in bit 0."
+  }
+ ],
+ "answered_at": "2026-12-18T18:04:39+0800"
+}
