@@ -12,35 +12,95 @@
 
     .globl quiz_mk_i
     .type quiz_mk_i, @function
-quiz_mk_i:                      # a0 = opcode, a1 = funct3, a2 = rd, a3 = rs1, a4 = imm (12 bits)
-    li      a0, 0
+quiz_mk_i:
+    slli    a1, a1, 12
+    slli    a2, a2, 7
+    slli    a3, a3, 15
+    slli    a4, a4, 20
+    or      a0, a0, a1
+    or      a0, a0, a2
+    or      a0, a0, a3
+    or      a0, a0, a4
     ret
     .size quiz_mk_i, .-quiz_mk_i
 
     .globl quiz_mk_s
     .type quiz_mk_s, @function
-quiz_mk_s:                      # a0 = funct3, a1 = rs1, a2 = rs2, a3 = imm (-2048 to 2047)
-    li      a0, 0
+quiz_mk_s:
+    slli    a0, a0, 12
+    slli    a1, a1, 15
+    slli    a2, a2, 20
+    or      a0, a0, a1
+    or      a0, a0, a2
+    ori     a0, a0, 0x23
+    andi    a4, a3, 31
+    slli    a4, a4, 7
+    or      a0, a0, a4
+    srli    a3, a3, 5
+    andi    a3, a3, 127
+    slli    a3, a3, 25
+    or      a0, a0, a3
     ret
     .size quiz_mk_s, .-quiz_mk_s
 
     .globl quiz_mk_b
     .type quiz_mk_b, @function
-quiz_mk_b:                      # a0 = funct3, a1 = rs1, a2 = rs2, a3 = off (even, -4096 to 4094)
-    li      a0, 0
+quiz_mk_b:
+    slli    a0, a0, 12
+    slli    a1, a1, 15
+    slli    a2, a2, 20
+    or      a0, a0, a1
+    or      a0, a0, a2
+    ori     a0, a0, 0x63
+    srli    a4, a3, 12
+    andi    a4, a4, 1
+    slli    a4, a4, 31
+    or      a0, a0, a4
+    srli    a4, a3, 5
+    andi    a4, a4, 63
+    slli    a4, a4, 25
+    or      a0, a0, a4
+    srli    a4, a3, 1
+    andi    a4, a4, 15
+    slli    a4, a4, 8
+    or      a0, a0, a4
+    srli    a4, a3, 11
+    andi    a4, a4, 1
+    slli    a4, a4, 7
+    or      a0, a0, a4
     ret
     .size quiz_mk_b, .-quiz_mk_b
 
     .globl quiz_mk_j
     .type quiz_mk_j, @function
-quiz_mk_j:                      # a0 = rd, a1 = off (even, -1048576 to 1048574)
-    li      a0, 0
+quiz_mk_j:
+    slli    a0, a0, 7
+    ori     a0, a0, 0x6f
+    srli    a2, a1, 20
+    andi    a2, a2, 1
+    slli    a2, a2, 31
+    or      a0, a0, a2
+    srli    a2, a1, 1
+    andi    a2, a2, 1023
+    slli    a2, a2, 21
+    or      a0, a0, a2
+    srli    a2, a1, 11
+    andi    a2, a2, 1
+    slli    a2, a2, 20
+    or      a0, a0, a2
+    srli    a2, a1, 12
+    andi    a2, a2, 255
+    slli    a2, a2, 12
+    or      a0, a0, a2
     ret
     .size quiz_mk_j, .-quiz_mk_j
 
     .globl quiz_mk_u
     .type quiz_mk_u, @function
-quiz_mk_u:                      # a0 = opcode (lui 0x37, auipc 0x17), a1 = rd, a2 = imm20
-    li      a0, 0
+quiz_mk_u:
+    slli    a1, a1, 7
+    slli    a2, a2, 12
+    or      a0, a0, a1
+    or      a0, a0, a2
     ret
     .size quiz_mk_u, .-quiz_mk_u
