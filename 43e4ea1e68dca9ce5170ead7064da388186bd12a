@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "N26152411",
+ "email": "cheng03082@gmail.com",
+ "head": "43e4ea1e68dca9ce5170ead7064da388186bd12a",
+ "base": "8d3b2eb8a40872497aa282fe94ebf36483144fdb",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "eba0eba1b589a152fabdbc3d13fef08a069b8466c4a518f19be438541325a8ad",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 411,
+   "exercise": "3.2",
+   "quote": "    mcause_interrupt := io.trap.interrupt",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line records whether the trap was an interrupt(1) or an exception(0). It matters from the cycle after the trap, and the signal mcaude reads it."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 333,
+   "exercise": "3.8",
+   "quote": "          Mux(c.store, Trap.StoreMisaligned.U(5.W), Trap.LoadMisaligned.U(5.W)),",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "It checks c.store to pick the right code, 6 for a store and 4 for a load. If i swapped them, the CPU would report the wrong mcause for a misaligned access."
+  }
+ ],
+ "answered_at": "2026-12-19T16:06:32+0800"
+}
