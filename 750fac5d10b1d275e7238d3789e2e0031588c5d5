@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152411",
+ "email": "cheng03082@gmail.com",
+ "head": "750fac5d10b1d275e7238d3789e2e0031588c5d5",
+ "base": "43e4ea1e68dca9ce5170ead7064da388186bd12a",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "e7faeeb1f0af27dfcde730fa6e6ca5dbbd500859bca3dbe233741251f982a92f",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 81,
+   "exercise": null,
+   "quote": "    slli    a2, a2, 31",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "In quiz_mk_j, slli a2, a2, 31 reads a2 and writes a2. The a2 comes from srli a2, a1, 20 and andi a2, a2, 1, and the result is ored into a0. a2 is caller saved, so I can overwrite it freely. Only s0 to s11 and sp must be preserved."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 114,
+   "exercise": null,
+   "quote": "    addi    a2, a2, -1",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "addi a2, a2, -1 in quiz_smin reads and writes a2, which comes from slt. a2 is caller saved, so I can overwrite it. Only s0 to s11 and sp must be preserved."
+  }
+ ],
+ "answered_at": "2026-12-20T03:06:10+0800"
+}
