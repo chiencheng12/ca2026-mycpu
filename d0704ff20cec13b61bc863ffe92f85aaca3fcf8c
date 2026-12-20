@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26152411",
+ "email": "cheng03082@gmail.com",
+ "head": "d0704ff20cec13b61bc863ffe92f85aaca3fcf8c",
+ "base": "750fac5d10b1d275e7238d3789e2e0031588c5d5",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "f2404db1a0dc236049e791beb5bb489c5c47f1f401c0ef6226f3830b9516a27f",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 97,
+   "exercise": "4.8",
+   "quote": "    dropping := dropping - 1.U",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It counts down the old responses still to be thrown away after a flush. Its new value matters in the next cycle, because the signal keep reads dropping."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 80,
+   "exercise": "4.2",
+   "quote": "  val need = variant match {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It decides if the instruction in ID has to wait, and it depends on the variant. It matters in the cycle that instruction is in ID, because io.stall reads it."
+  }
+ ],
+ "answered_at": "2026-12-21T01:11:35+0800"
+}
