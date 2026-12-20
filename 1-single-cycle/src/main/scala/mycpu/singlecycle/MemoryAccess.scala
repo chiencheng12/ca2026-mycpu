@@ -92,8 +92,8 @@ class MemoryAccess extends Module {
   // `access_data` are as the header of this class describes them; `access_data` is taken before
   // any sign extension (`TrapRetire` in common/Sim.scala; bootcamp 5.4; handout §T1.4, §T1.5).
 
-  io.access         := io.enable && (io.load || io.store) && !io.misaligned
-  io.dmem.req.valid := io.access
+  io.access         := (io.load || io.store) && !io.misaligned
+  io.dmem.req.valid := io.enable && io.access
   io.done           := !io.access || io.dmem.resp.valid
   io.access_data    := Mux(io.store, io.store_data, read_bytes) &
     MuxLookup(size, "hffffffff".U(32.W))(Seq(0.U -> "hff".U(32.W), 1.U -> "hffff".U(32.W)))
