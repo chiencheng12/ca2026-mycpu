@@ -24,3 +24,13 @@ Waveform: `make sim RAM_WAIT=4 ELF=../build/sw/mycpu/rv32im_zicsr/qrcode.elf MAX
 
 - fetch 0x80002b5c: AR handshake cycle 3800014, R valid cycle 3800019
 - load 0x803fffb0: AR handshake cycle 3800047, R valid cycle 3800052
+
+## Q3: storeloop (sw, addi, bnez; 1000 stores each), Forward, RAM_WAIT=0
+
+Command (in 5-soc): `make sim ELF=../build/sw/mycpu/rv32im_zicsr/storeloop.elf SIM_ARGS="+retire-log=q3-retire.log"`
+(whole run: cycles=15458 instret=6197). Cycles between two retirements of the same sw, from the retire log:
+
+| store to | address | stores | cycles per iteration |
+|----------|---------|-------:|---------------------:|
+| VGA palette entry 0 | 0x20000040 | 1000 | 8 (all 999 gaps) |
+| RAM word | 0x80001d14 | 1000 | 7 (all 999 gaps) |
