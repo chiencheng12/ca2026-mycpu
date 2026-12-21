@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26152411",
+ "email": "cheng03082@gmail.com",
+ "head": "d9b3fa9b818f1159ffad9ed0c774ff034d943efd",
+ "base": "8273f5177c514f93e43c14f56922139f8f3912f4",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "f9384dc05fba6ee8abe47e177a40511b0fc62ec7431297fbf8c963859c9d8353",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 215,
+   "exercise": "5.7",
+   "quote": "  io.video.x      := RegEnable(h, 0.U, tick)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "x is delayed one tick like hsync, active and rgb, so they match the same pixel. Plain h is one pixel early; RegNext updates every clock, not per tick."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+   "line": 87,
+   "exercise": "5.5",
+   "quote": "  val datas_next = datas + io.axi.w.fire - (b_fire && datas =/= 0.U)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It counts write data sent but not yet answered, never going below 0. It is used this cycle by writes_next, and becomes datas in the next cycle."
+  }
+ ],
+ "answered_at": "2026-12-21T14:54:10+0800"
+}
